@@ -1,0 +1,31 @@
+name: Actualizar Noticias GTA VI
+on:
+  schedule:
+    - cron: '0 10 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch-news:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar noticias RSS
+        run: |
+          node -e "
+          const fs = require('fs');
+          fetch('https://www.rockstargames.com/newswire.rss', { headers: { 'User-Agent': 'Mozilla/5.0' } })
+            .then(r => r.text())
+            .then(xml => {
+              const items = [...xml.matchAll(/<item>[\s\S]*?<title><!\[CDATA\[(.*?)\]\]><\/title>[\s\S]*?<link>(.*?)<\/link>[\s\S]*?<pubDate>(.*?)<\/pubDate>/g)]
+                .slice(0, 6)
+                .map(m => ({ titulo: m[1], url: m[2], fecha: m[3].slice(0, 16) }));
+              if (items.length) fs.writeFileSync('noticias.json', JSON.stringify({ actualizado: new Date().toISOString().slice(0,10), items }, null, 2));
+            }).catch(() => {});
+          "
+      - name: Guardar cambios si hay noticias nuevas
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add noticias.json || true
+          git diff --staged --quiet || (git commit -m "Noticias actualizadas" && git push)
