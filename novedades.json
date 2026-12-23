@@ -1,0 +1,40 @@
+{
+  "version": "2026.12.23",
+  "eventos": [
+    {
+      "id": "ev_parche",
+      "titulo": "Parche 1.003.001 y nieve hallada en Vice City",
+      "tipo": "Actualización · 8 dic 2026",
+      "limite": "Activo ahora",
+      "desc": "Corregidos los bloqueos en El golpe al cártel y el taller de Joey. Además, se han descubierto archivos de nieve en Vice City dentro del código.",
+      "coords": [1185, 470]
+    },
+    {
+      "id": "ev_justice",
+      "titulo": "Banda Sonora Original por Justice ya disponible",
+      "tipo": "Música Oficial · 11 dic 2026",
+      "limite": "Disponible",
+      "desc": "Escucha la banda sonora oficial de GTA VI compuesta por Justice junto a las emisoras de Leonida.",
+      "coords": null
+    },
+    {
+      "id": "ev_online",
+      "titulo": "Estado de GTA VI Online",
+      "tipo": "Aviso Oficial · Dic 2026",
+      "limite": "Previsto 2027",
+      "desc": "El modo multijugador sigue en desarrollo sin fecha cerrada. Aprovecha para completar misiones y coleccionables al 100 %.",
+      "coords": null
+    }
+  ],
+  "nuevosLugares": [
+    {
+      "id": "ext_joey",
+      "cat": "workshop",
+      "name": "Taller de Joey (Parche 1.003.001)",
+      "sub": "Añadido vía novedades.json · Reparado el bloqueo de salida tras el último parche.",
+      "coords": [1095, 445],
+      "unlockAt": "start"
+    }
+  ],
+  "nuevasMisiones": []
+}
