@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0c0814" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>PULSO VICE // Leonida V2</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600&family=Plus+Jakarta+Sans:wght@400;600;700&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="estilo.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="datos.js"></script>
+</head>
+<body>
+<div class="shell">
+  <header class="top-bar">
+    <button class="c-btn" id="btn-back" style="display:none;" onclick="goBack()"></button>
+    <button class="c-btn" id="btn-logo" onclick="go('home')"></button>
+    <input class="g-search" id="g-search" placeholder="Una misión, un lugar, un truco..." oninput="runSearch(this.value)" />
+    <button class="c-btn" id="btn-set" onclick="openSettings()"></button>
+  </header>
+
+  <section class="view active" id="v-home">
+    <h1 class="title">Guía de <span>Leonida</span></h1>
+    <div class="rec-card">
+      <div class="rec-head" id="rec-head"></div>
+      <div class="rec-list" id="rec-home"></div>
+      <div class="rec-foot" onclick="openAllRecs()"><span id="rec-foot">Ver recomendaciones</span><span>›</span></div>
+    </div>
+    <div class="hero-btns"><button class="play-cta" id="btn-cont"></button><button class="gps-cta" id="btn-gps"></button></div>
+    <div class="terr-row" id="terr-row"></div>
+    <div class="char-box" id="char-box"></div>
+    <div class="sec-hdr">Explorar</div>
+    <div class="exp-grid" id="exp-grid"></div>
+    <div class="sec-hdr">Guías y Actualidad</div>
+    <div class="tabs" id="g-tabs"><button class="tab on" data-g="all">Todas</button><button class="tab" data-g="noticias">Noticias</button><button class="tab" data-g="dinero">Dinero</button><button class="tab" data-g="coches">Coches</button><button class="tab" data-g="armas">Armas</button><button class="tab" data-g="historia">Historia</button></div>
+    <div id="guides-feed"></div>
+  </section>
+
+  <section class="view" id="v-missions">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;"><h1 class="title" style="margin-bottom:2px;">Misiones</h1><span id="m-prog-lbl" style="font:700 13px var(--fm);color:var(--pink);">0/0</span></div>
+    <div class="ch-bars" id="ch-bars"></div>
+    <div class="tabs" id="m-type-tabs"><button class="tab on" data-mt="all">Todas</button><button class="tab" data-mt="main">Principales</button><button class="tab" data-mt="side">Secundarias</button><button class="tab" data-mt="todo" id="t-todo">Pendientes</button></div>
+    <div id="active-m-box"></div>
+    <div class="tabs" id="m-ch-tabs"><button class="tab on" data-ch="0">Todos Cap.</button><button class="tab" data-ch="1">Cap.1</button><button class="tab" data-ch="2">Cap.2</button><button class="tab" data-ch="3">Cap.3</button><button class="tab" data-ch="4">Cap.4</button><button class="tab" data-ch="5">Cap.5</button></div>
+    <div id="missions-list"></div>
+  </section>
+
+  <section class="view view-map" id="v-map">
+    <div id="lmap"></div>
+    <div class="map-top">
+      <div class="map-r1"><div class="seg"><button class="on" id="seg-m"></button><button id="seg-l" onclick="go('missions')"></button></div><button class="mode-pill" id="btn-prog-mode" onclick="toggleAllMap()"></button></div>
+      <div class="chips" id="map-chips"></div>
+    </div>
+    <div class="zooms"><button class="z-c" onclick="lmap&&lmap.zoomIn()">+</button><button class="z-c" onclick="lmap&&lmap.zoomOut()">−</button><button class="z-c" id="z-fit" onclick="lmap&&lmap.fitBounds([[0,0],[1000,1600]])"></button></div>
+    <div class="map-bot"><button class="chip" id="map-vis-pill" onclick="openSettings()"></button></div>
+  </section>
+
+  <section class="view" id="v-notes">
+    <h1 class="title">Mis <span>Notas</span></h1>
+    <div class="card"><input class="in-box" id="note-in" placeholder="Apunta código, coche o recordatorio..." /><button class="play-cta" style="width:100%;" onclick="addNote()">Guardar nota</button></div>
+    <div id="notes-list"></div>
+  </section>
+
+  <section class="view" id="v-cheats">
+    <h1 class="title">Trucos <span>PS5 / Xbox</span></h1>
+    <div class="plat-row"><button class="plat-b ps" id="p-ps5" onclick="state.plat='ps5';save();renderCheats()">PlayStation 5 (L1+R1)</button><button class="plat-b" id="p-xb" onclick="state.plat='xbox';save();renderCheats()">Xbox Series X|S (LB+RB)</button></div>
+    <div class="tabs" id="ch-tabs"><button class="tab on" data-ct="all">Todos</button><button class="tab" data-ct="player">Jugador</button><button class="tab" data-ct="combat">Combate</button><button class="tab" data-ct="vehicle">Vehículos</button></div>
+    <div id="cheats-body"></div>
+  </section>
+
+  <div class="dock-wrap"><nav class="dock" id="dock-nav"></nav></div>
+  <div class="sheet" id="sheet"></div>
+</div>
+<script>
+const D=window.LEONIDA_DATA||{chapters:{},recs:[],missions:[],places:[],guides:[],cheats:[]};
+const S=(d,z=15)=>`<span class="ico"><svg width="${z}" height="${z}" viewBox="0 0 24 24" fill="currentColor">${d}</svg></span>`;
+const IC={
+  back:S('<path d="M15.4 7.4L14 6l-6 6 6 6 1.4-1.4L10.8 12z"/>',20),
+  gear:S('<path d="M19.1 12.9c.1-.6.1-1.2 0-1.9l2-1.6-2-3.4-2.4 1c-.5-.4-1-.7-1.6-.9l-.4-2.5h-3.8l-.4 2.5c-.6.2-1.1.5-1.6.9l-2.4-1-2 3.4 2 1.6c-.1.6-.1 1.2 0 1.9l-2 1.6 2 3.4 2.4-1c.5.4 1 .7 1.6.9l.4 2.5h3.8l.4-2.5c.6-.2 1.1-.5 1.6-.9l2.4 1 2-3.4-2-1.6zM12 15.6A3.6 3.6 0 1115.6 12 3.6 3.6 0 0112 15.6z"/>',18),
+  lock:S('<path d="M18 8h-1V6a5 5 0 00-10 0v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-9-2a3 3 0 016 0v2H9V6z"/>',12),
+  unlock:S('<path d="M18 8h-1V6a5 5 0 00-9.8-1.3l1.9.5A3 3 0 0115 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z"/>',12),
+  m:S('<path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2L5.8 21 7 14.2 2 9.3l6.9-1z"/>',17),
+  map:S('<path d="M15 5.1L9 3 3 5v15l6-2 6 2 6-2V3l-6 2.1z"/>',17),
+  pad:S('<path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2z"/>',17),
+  note:S('<path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6z"/>',17),
+  home:S('<path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>',17),
+  bulb:S('<path d="M9 21h6v-1H9v1zm3-19a7 7 0 00-4 12.7V17h8v-2.3A7 7 0 0012 2z"/>',13),
+  check:S('<path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/>',12),
+  play:S('<path d="M8 5v14l11-7z"/>',15),
+  gps:S('<path d="M12 8a4 4 0 100 8 4 4 0 000-8zm8.9 3A9 9 0 0013 3.1V1h-2v2.1A9 9 0 003.1 11H1v2h2.1A9 9 0 0011 20.9V23h2v-2.1A9 9 0 0020.9 13H23v-2h-2.1z"/>',14),
+  heist:S('<path d="M11.8 10.9c-2.3-.6-3-1.2-3-2.1 0-1.1 1-1.9 2.7-1.9 1.8 0 2.4.9 2.5 2.1h2.2c-.1-1.7-1.1-3.3-3.2-3.8V3h-3v2.2C8.1 5.6 6.5 6.8 6.5 8.8c0 2.3 1.9 3.5 4.7 4.1 2.5.6 3 1.5 3 2.4 0 .7-.5 1.8-2.7 1.8-2.1 0-2.9-.9-3-2.1H6.3c.1 2.2 1.8 3.4 3.7 3.8V21h3v-2.1c2-.4 3.5-1.5 3.5-3.6 0-2.8-2.4-3.8-4.7-4.4z"/>',14),
+  car:S('<path d="M18.9 6c-.2-.6-.8-1-1.4-1h-11c-.7 0-1.2.4-1.4 1L3 12v8h2v-1h14v1h2v-8l-2.1-6z"/>',14),
+  gun:S('<path d="M7 5h14v4h-3l-1 4h-3l-1-4h-3l-2 9H4l2-9H3V5h4z"/>',14),
+  food:S('<path d="M11 9H9V2H7v7H5V2H3v7c0 2.1 1.7 3.8 3.8 4V22h2.5v-9c2-.2 3.7-1.9 3.7-4V2h-2v7zm5-3v8h2.5v8H21V2c-2.8 0-5 2.2-5 4z"/>',14),
+  wrench:S('<path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1 3.8-3.7z"/>',14),
+  garage:S('<path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3z"/>',14),
+  shop:S('<path d="M18 6h-2c0-2.2-1.8-4-4-4S8 3.8 8 6H6c-1.1 0-2 .9-2 2v12h16V8c0-1.1-.9-2-2-2z"/>',14),
+  pin:S('<path d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7z"/>',14),
+  hg:S('<path d="M6 2v6l4 4-4 4v6h12v-6l-4-4 4-4V2H6z"/>',12),
+  fit:S('<path d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"/>',16),
+  trash:S('<path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>',15)
+};
+
+document.getElementById('btn-back').innerHTML=IC.back;
+document.getElementById('btn-logo').innerHTML=IC.m;
+document.getElementById('btn-set').innerHTML=IC.gear;
+document.getElementById('seg-m').innerHTML=IC.map+' Mapa';
+document.getElementById('seg-l').innerHTML=IC.m+' Lista';
+document.getElementById('z-fit').innerHTML=IC.fit;
+document.getElementById('dock-nav').innerHTML=`<button class="d-btn on" data-go="home">${IC.home}Inicio</button><button class="d-btn" data-go="missions">${IC.m}Misiones</button><button class="d-btn" data-go="map">${IC.map}Mapa</button><button class="d-btn" data-go="notes">${IC.note}Notas</button><button class="d-btn" data-go="cheats">${IC.pad}Trucos</button>`;
+document.getElementById('map-chips').innerHTML=`<button class="chip on" data-f="all">Todos</button><button class="chip" data-f="story">${IC.m} Misiones</button><button class="chip" data-f="heist">${IC.heist} Atracos</button><button class="chip" data-f="activity">${IC.play} Actividades</button><button class="chip" data-f="car">${IC.car} Coches</button><button class="chip" data-f="food">${IC.food} Restaurantes</button><button class="chip" data-f="poi">${IC.pin} Lugares</button><button class="chip" data-f="workshop">${IC.wrench} Talleres</button><button class="chip" data-f="garage">${IC.garage} Garajes</button><button class="chip" data-f="shop">${IC.shop} Tiendas</button><button class="chip" data-f="gun">${IC.gun} Armerías</button><button class="chip" data-f="exclusive">${IC.hg} Perdibles</button><button class="chip" data-f="custom">${IC.pin} Mis Pines</button>`;
+
+const SK='pulso_vice_v3',mem={};
+const loadS=()=>{try{return JSON.parse(localStorage.getItem(SK)||'{}');}catch{return mem;}};
+const saveS=o=>{try{localStorage.setItem(SK,JSON.stringify(o));}catch{Object.assign(mem,o);}};
+const state=Object.assign({doneM:[],doneS:[],doneE:[],doneR:[],visitedP:[],doneC:[],customPins:[],notes:[],pinnedM:null,spoiler:false,showAllMap:false,mapFilter:'all',gTab:'all',mType:'all',mCh:0,chTab:'all',plat:'ps5',char:'lucia',view:'home',hist:[]},loadS());
+const save=()=>saveS({doneM:state.doneM,doneS:state.doneS,doneE:state.doneE,doneR:state.doneR,visitedP:state.visitedP,doneC:state.doneC,customPins:state.customPins,notes:state.notes,pinnedM:state.pinnedM,spoiler:state.spoiler,showAllMap:state.showAllMap,plat:state.plat,char:state.char});
+const isUnl=it=>state.showAllMap||it.unlockAt==='start'||state.doneM.includes(it.unlockAt);
+const curM=()=>(state.pinnedM&&D.missions.find(m=>m.id===state.pinnedM))||D.missions.find(m=>m.type==='main'&&!state.doneM.includes(m.id))||D.missions.find(m=>!state.doneM.includes(m.id))||D.missions[0]||{id:'m1',title:'Prólogo',ch:1,reg:'Leonida',tips:[],steps:[],excl:[],coords:[950,868]};
+const allEx=()=>D.missions.flatMap(m=>(m.excl||[]).map(e=>({...e,mId:m.id,sp:m.spoiler,unlockAt:m.unlockAt})));
+
+function go(v,noH){if(!noH&&state.view!==v)state.hist.push(state.view);state.view=v;document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='v-'+v));document.querySelectorAll('.d-btn').forEach(b=>b.classList.toggle('on',b.dataset.go===v));document.getElementById('btn-back').style.display=v==='home'?'none':'flex';document.getElementById('btn-logo').style.display=v==='home'?'flex':'none';if(v==='map')setTimeout(()=>{initMap();lmap.invalidateSize();renderMap();},60);renderAll();}
+const goBack=()=>go(state.hist.pop()||'home',true);
+document.querySelectorAll('.d-btn').forEach(b=>b.onclick=()=>go(b.dataset.go));
+const closeSheet=()=>document.getElementById('sheet').classList.remove('open');
+const openSheet=h=>{const s=document.getElementById('sheet');s.innerHTML=h;s.classList.add('open');};
+function toggleAny(k,id){const key=k==='m'?'doneM':k==='e'?'doneE':k==='c'?'doneC':k==='r'?'doneR':'visitedP';state[key]=state[key].includes(id)?state[key].filter(x=>x!==id):[...state[key],id];if(k==='m'&&state.pinnedM===id&&state.doneM.includes(id))state.pinnedM=null;save();renderAll();}
+
+function renderHome(){
+  const nextM=curM(),mT=(state.spoiler&&nextM.spoiler)?`Misión del Cap. ${nextM.ch}`:nextM.title;
+  document.getElementById('rec-head').innerHTML=`<small>${IC.bulb} ANTES DE TU PRÓXIMA MISIÓN · CAP. ${nextM.ch}</small><h2>${mT}</h2>`;
+  const ex=(nextM.excl||[])[0];
+  const rPool=(D.recs||[]).filter(r=>!state.doneR.includes(r.id)&&(r.m===nextM.id||r.ch===nextM.ch));
+  const rAlt=rPool[0]||(D.recs||[]).find(r=>!state.doneR.includes(r.id));
+  const row2=ex&&!(state.spoiler&&nextM.spoiler)?`<div class="rec-row" onclick="focusMap([${ex.coords}],'${ex.name.replace(/'/g,"")}','${ex.win} · ${ex.desc}','${ex.id}','e')"><div class="seal" style="background:var(--pink);color:#fff">${IC.hg}</div><div><h3>Perdible: ${ex.name}</h3><p>${ex.win} · ${ex.desc}</p></div></div>`:(rAlt?`<div class="rec-row" onclick="${rAlt.coords?`focusMap([${rAlt.coords}],'${rAlt.title.replace(/'/g,"")}','${rAlt.desc.replace(/'/g,"")}','${rAlt.id}','p')`:'openAllRecs()'}"><div class="seal">${IC.check}</div><div><h3>${rAlt.title}</h3><p>${rAlt.desc}</p></div></div>`:'');
+  const row3=nextM.unlocks&&!(state.spoiler&&nextM.spoiler)?`<div class="rec-row" onclick="go('missions')"><div class="seal" style="background:var(--cyan)">${IC.unlock}</div><div><h3>Al completar ${mT}</h3><p>Desbloquea: ${nextM.unlocks}.</p></div></div>`:'';
+  document.getElementById('rec-home').innerHTML=`<div class="rec-row" onclick="go('missions')"><div class="seal">${IC.bulb}</div><div><h3>Consejo clave para ${mT}</h3><p>${(state.spoiler&&nextM.spoiler)?'Oculto por modo sin destripes.':(nextM.tips||[''])[0]}</p></div></div>`+row2+row3;
+  document.getElementById('rec-foot').textContent=`Ver las ${(D.recs||[]).length} recomendaciones clave`;
+  document.getElementById('btn-cont').innerHTML=`${IC.play} Ya estoy jugando · Seguir misión`;document.getElementById('btn-cont').onclick=()=>go('missions');
+  document.getElementById('btn-gps').innerHTML=`${IC.gps} Ruta`;document.getElementById('btn-gps').onclick=()=>focusMap(nextM.coords,nextM.title,nextM.reg,nextM.id,'m');
+  const opPG=state.doneM.includes('m10'),opVC=state.doneM.includes('m12');
+  document.getElementById('terr-row').innerHTML=`<span class="terr-pill open">${IC.unlock} Key Lento</span><span class="terr-pill ${opPG?'open':''}">${opPG?IC.unlock:IC.lock} Port Gellhorn</span><span class="terr-pill ${opVC?'open':''}">${opVC?IC.unlock:IC.lock} Vice City</span>`;
+  const isL=state.char==='lucia',pct=Math.round((state.doneM.length/Math.max(1,D.missions.length))*100);
+  document.getElementById('char-box').innerHTML=`<div class="char-tabs"><button class="char-t ${isL?'on-l':''}" onclick="state.char='lucia';save();renderHome()">Lucía Caminos</button><button class="char-t ${!isL?'on-j':''}" onclick="state.char='jason';save();renderHome()">Jason Duval</button></div><div class="vitals"><div class="vital" style="color:var(--pink)">SALUD<div class="v-bar"><i style="width:100%;background:var(--pink)"></i></div></div><div class="vital" style="color:var(--cyan)">RESISTENCIA<div class="v-bar"><i style="width:${isL?82:95}%;background:var(--cyan)"></i></div></div><div class="vital" style="color:var(--purple)">ENFOQUE<div class="v-bar"><i style="width:${Math.max(20,pct)}%;background:var(--purple)"></i></div></div></div>`;
+  document.getElementById('exp-grid').innerHTML=`
+    <button class="exp-tile" style="background:rgba(255,59,154,0.13);" onclick="state.showAllMap=true;go('map');setFilter('heist')"><div class="tile-icon" style="color:var(--pink)">${IC.heist}</div><strong>Atracos y Cajas</strong><small>Botín y códigos</small></button>
+    <button class="exp-tile" style="background:rgba(52,211,153,0.12);" onclick="state.showAllMap=true;go('map');setFilter('car')"><div class="tile-icon" style="color:var(--emerald)">${IC.car}</div><strong>Coches Únicos</strong><small>Eclipse y exclusivos</small></button>
+    <button class="exp-tile" style="background:rgba(244,114,182,0.13);" onclick="state.showAllMap=true;go('map');setFilter('food')"><div class="tile-icon" style="color:#f472b6">${IC.food}</div><strong>Restaurantes</strong><small>Mejoras y botín</small></button>
+    <button class="exp-tile" style="background:rgba(251,146,60,0.13);" onclick="state.showAllMap=true;go('map');setFilter('workshop')"><div class="tile-icon" style="color:var(--orange)">${IC.wrench}</div><strong>Talleres</strong><small>Especialistas tuning</small></button>
+    <button class="exp-tile" style="background:rgba(251,191,36,0.12);" onclick="state.showAllMap=true;go('map');setFilter('activity')"><div class="tile-icon" style="color:var(--amber)">${IC.play}</div><strong>Actividades</strong><small>Carreras y saltos</small></button>
+    <button class="exp-tile" style="background:rgba(0,229,255,0.12);" onclick="go('cheats')"><div class="tile-icon" style="color:var(--cyan)">${IC.pad}</div><strong>Trucos PS5 / Xbox</strong><small>L1+R1 / LB+RB</small></button>`;
+  document.querySelectorAll('#g-tabs .tab').forEach(t=>{t.classList.toggle('on',t.dataset.g===state.gTab);t.onclick=()=>{state.gTab=t.dataset.g;renderHome();};});
+  document.getElementById('guides-feed').innerHTML=D.guides.filter(g=>state.gTab==='all'||g.cat===state.gTab).map(g=>`<div class="feed-card" onclick="openGuide('${g.id}')"><div class="feed-thumb" style="background:${g.cat==='noticias'?'var(--cyan)':g.cat==='dinero'?'var(--pink)':g.cat==='coches'?'var(--emerald)':'var(--amber)'}">${g.cat==='coches'?IC.car:g.cat==='armas'?IC.gun:g.cat==='dinero'?IC.heist:IC.m}</div><div style="flex:1"><small>${g.tag}</small><h3>${g.title}</h3></div><span style="color:var(--muted);font-size:18px;">›</span></div>`).join('');
+}
+
+function openGuide(id){const g=D.guides.find(x=>x.id===id);if(!g)return;openSheet(`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><span class="badge b-p">${g.tag}</span><button onclick="closeSheet()" style="background:none;border:none;color:#fff;font-size:18px;">✕</button></div><h2 style="font:700 20px var(--fd);margin-bottom:10px;">${g.title}</h2><p style="font-size:13.5px;color:#e2e8f0;line-height:1.55;margin-bottom:16px;">${g.desc}</p>${g.coords?`<button class="play-cta" style="width:100%" onclick="closeSheet();state.showAllMap=true;focusMap([${g.coords}],'${g.title.replace(/'/g,"")}','${g.desc.replace(/'/g,"")}','${g.id}','p')">${IC.gps} Ver en el Mapa</button>`:`<button class="gps-cta" style="width:100%" onclick="closeSheet()">Cerrar</button>`}`);}
+function openAllRecs(){openSheet(`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong>Recomendaciones Clave</strong><button onclick="closeSheet()" style="background:none;border:none;color:#fff;font-size:18px;">✕</button></div>${(D.recs||[]).filter(r=>!(state.spoiler&&r.ch>1)).map(r=>{const d=state.doneR.includes(r.id);return `<div class="chk-row"><div class="chk ${d?'on':''}" onclick="toggleAny('r','${r.id}');openAllRecs();">${d?'✓':''}</div><div style="flex:1;"><strong style="font-size:13.5px;${d?'text-decoration:line-through;opacity:.5':''}">${r.title}</strong><p style="font-size:12px;color:var(--muted);margin-top:3px;">${r.desc}</p>${r.coords?`<button class="badge b-c" style="border:none;margin-top:6px;cursor:pointer;" onclick="closeSheet();focusMap([${r.coords}],'${r.title.replace(/'/g,"")}','${r.desc.replace(/'/g,"")}','${r.id}','p')">Ver en mapa</button>`:''}</div></div>`;}).join('')}`);}
+
+document.querySelectorAll('#m-type-tabs .tab').forEach(t=>t.onclick=()=>{state.mType=t.dataset.mt;document.querySelectorAll('#m-type-tabs .tab').forEach(x=>x.classList.toggle('on',x.dataset.mt===state.mType));renderMissions();});
+document.querySelectorAll('#m-ch-tabs .tab').forEach(t=>t.onclick=()=>{state.mCh=+t.dataset.ch;document.querySelectorAll('#m-ch-tabs .tab').forEach(x=>x.classList.toggle('on',+x.dataset.ch===state.mCh));renderMissions();});
+function markUpTo(id){const i=D.missions.findIndex(m=>m.id===id);if(i<0)return;D.missions.slice(0,i+1).forEach(m=>{if((m.type==='main'||m.id===id)&&!state.doneM.includes(m.id))state.doneM.push(m.id);});state.pinnedM=null;save();renderAll();}
+
+function renderMissions(){
+  const pendM=D.missions.filter(m=>!state.doneM.includes(m.id)),pendR=(D.recs||[]).filter(r=>!state.doneR.includes(r.id)),pendP=D.places.filter(p=>isUnl(p)&&['heist','activity','car'].includes(p.cat)&&!state.visitedP.includes(p.id));
+  document.getElementById('t-todo').textContent=`Pendientes (${pendM.length+pendR.length+pendP.length})`;
+  document.getElementById('m-prog-lbl').textContent=`${state.doneM.length} / ${D.missions.length}`;
+  document.getElementById('ch-bars').innerHTML=[1,2,3,4,5].map(c=>{const t=D.missions.filter(m=>m.ch===c),d=t.filter(m=>state.doneM.includes(m.id)).length;return `<div class="ch-b"><i style="width:${t.length?Math.round(d/t.length*100):0}%"></i></div>`;}).join('');
+  const cur=curM(),am=document.getElementById('active-m-box');
+  if(state.spoiler&&cur.spoiler){am.innerHTML=`<div class="active-m-box"><div class="am-body">${IC.lock} Oculta por modo sin destripes.</div></div>`;}
+  else{am.innerHTML=`<div class="active-m-box"><div class="am-head"><span class="badge b-p">${D.chapters[cur.ch]||'Cap.'+cur.ch}</span> ${cur.ponr?'<span class="badge b-r">Fin Cap.</span>':`<span class="badge b-c">${cur.prot||''}</span>`}<h2 style="font:700 20px var(--fd);margin-top:6px;">${cur.title}</h2></div><div class="am-body">${(cur.tips||[]).length?`<div class="tip-panel">${cur.tips.join(' ')}</div>`:''}${(cur.excl||[]).map(e=>`<div class="chk-row" onclick="toggleAny('e','${e.id}')"><div class="chk ${state.doneE.includes(e.id)?'on':''}">${state.doneE.includes(e.id)?'✓':''}</div><div><span class="badge b-a">${e.win}</span> <strong>${e.name}</strong><p style="font-size:11.5px;color:var(--muted)">${e.desc}</p></div></div>`).join('')}${(cur.steps||[]).map((s,i)=>`<div class="chk-row" onclick="state.doneS=state.doneS.includes('${s.id}')?state.doneS.filter(x=>x!=='${s.id}'):[...state.doneS,'${s.id}'];save();renderMissions();"><div class="chk ${state.doneS.includes(s.id)?'on':''}">${state.doneS.includes(s.id)?'✓':''}</div><span style="font-size:13px;${state.doneS.includes(s.id)?'text-decoration:line-through;opacity:.5':''}">${i+1}. ${s.t}</span></div>`).join('')}<div style="display:flex;gap:8px;margin-top:12px;"><button class="gps-cta" onclick="focusMap([${cur.coords}],'${cur.title.replace(/'/g,"")}','${cur.reg||''}','${cur.id}','m')">${IC.gps} Mapa</button><button class="play-cta" onclick="markUpTo('${cur.id}')">Completar y siguiente</button></div></div></div>`;}
+  let last=0,out='';
+  D.missions.filter(m=>(state.mCh===0||m.ch===state.mCh)&&(state.mType==='all'||(state.mType==='todo'?!state.doneM.includes(m.id):m.type===state.mType))).forEach(m=>{
+    if(m.ch!==last){if(last)out+='</div>';last=m.ch;out+=`<div class="ch-hdr"><span>${D.chapters[last]}</span></div><div class="m-group">`;}
+    if(state.spoiler&&m.spoiler){out+=`<div class="m-row">${IC.lock} Misión protegida</div>`;return;}
+    const dm=state.doneM.includes(m.id),isC=m.id===cur.id;
+    out+=`<div class="m-row"><div class="m-circle ${dm?'on':isC?'cur':''}" onclick="toggleAny('m','${m.id}')">${dm?'✓':''}</div><div style="flex:1;" onclick="state.pinnedM='${m.id}';save();renderMissions();"><strong style="font-size:13.5px;${dm?'text-decoration:line-through;opacity:.5':''}">${m.title}</strong><div style="margin-top:3px;">${isC?'<span class="badge b-p">En curso</span> ':''}${m.type==='side'?'<span class="badge b-c">Secundaria</span> ':''}${m.missable||(m.excl||[]).length?'<span class="badge b-a">Perdible</span>':''}</div></div>${!dm?`<button class="badge b-e" style="border:none;cursor:pointer;" onclick="markUpTo('${m.id}')" title="Marcar principales hasta aquí">✓+</button>`:''}</div>`;
+  });
+  if(last)out+='</div>';
+  if(state.mType==='todo'&&(pendR.length||pendP.length)){
+    out+=`<div class="ch-hdr"><span>Acumuladas sin marcar (no perdibles y extras)</span></div><div class="m-group">`;
+    pendR.forEach(r=>{out+=`<div class="m-row"><div class="m-circle" onclick="toggleAny('r','${r.id}')"></div><div style="flex:1;" onclick="${r.coords?`focusMap([${r.coords}],'${r.title.replace(/'/g,"")}','${r.desc.replace(/'/g,"")}','${r.id}','p')`:'openAllRecs()'}"><strong style="font-size:13px;">${r.title}</strong><div><span class="badge b-a">Recomendación Cap.${r.ch}</span></div></div></div>`;});
+    pendP.forEach(p=>{out+=`<div class="m-row"><div class="m-circle" onclick="toggleAny('p','${p.id}')"></div><div style="flex:1;" onclick="focusMap([${p.coords}],'${p.name.replace(/'/g,"")}','${p.sub.replace(/'/g,"")}','${p.id}','p')"><strong style="font-size:13px;">${p.name}</strong><div><span class="badge b-c">${p.cat==='heist'?'Atraco':p.cat==='car'?'Coche':'Actividad'}</span></div></div></div>`;});
+    out+='</div>';
+  }
+  document.getElementById('missions-list').innerHTML=out||'<p style="color:var(--muted);text-align:center;margin:20px 0;">Nada pendiente aquí.</p>';
+}
+
+let lmap=null,clusterG=null,gpsLayer=null,pressT=null;const toLL=([x,y])=>[1000-y,x];
+const svgL=`data:image/svg+xml;utf8,`+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000"><rect width="1600" height="1000" fill="#134660"/><path d="M160,60 L1220,60 L1350,420 L1310,640 L1180,760 L940,790 L630,680 L420,690 L230,560 L140,340 Z" fill="#365948" stroke="#68a182" stroke-width="4"/><path d="M980,305 L1340,305 L1305,630 L1170,745 L990,690 Z" fill="#495362"/><ellipse cx="880" cy="220" rx="115" ry="62" fill="#175878"/><ellipse cx="1165" cy="535" rx="34" ry="18" fill="#4c6b5a"/><ellipse cx="970" cy="855" rx="65" ry="19" fill="#365948"/><ellipse cx="785" cy="882" rx="80" ry="21" fill="#365948"/><g fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="5"><path d="M280,200 Q680,180 1160,360 T1180,680"/><path d="M280,200 L280,500 Q450,580 760,570 L1250,580"/></g><g font-family="sans-serif" font-weight="700" fill="#fff"><text x="300" y="160" font-size="25">Monte Kalaga</text><text x="1095" y="455" font-size="30">Vice City</text><text x="180" y="465" font-size="23">Port Gellhorn</text><text x="580" y="610" font-size="24">Grassrivers</text><text x="795" y="938" font-size="21">Key Lento</text></g></svg>`);
+function initMap(){if(lmap)return;lmap=L.map('lmap',{crs:L.CRS.Simple,minZoom:-1,maxZoom:2,zoomControl:false});L.imageOverlay(svgL,[[0,0],[1000,1600]]).addTo(lmap);lmap.fitBounds([[0,0],[1000,1600]]);clusterG=L.markerClusterGroup({maxClusterRadius:42,showCoverageOnHover:false}).addTo(lmap);gpsLayer=L.layerGroup().addTo(lmap);const addCP=ll=>{const x=Math.round(ll.lng),y=Math.round(1000-ll.lat);openSheet(`<strong>Nuevo Marcador</strong><input class="in-box" id="cp-in" value="Lugar guardado"/><button class="play-cta" style="width:100%" onclick="state.customPins.push({id:'cp'+Date.now(),name:document.getElementById('cp-in').value||'Marcador',coords:[${x},${y}]});save();closeSheet();renderAll();">Guardar</button>`);};lmap.on('mousedown touchstart',e=>{pressT=setTimeout(()=>addCP(e.latlng),620);});lmap.on('mouseup touchend move',()=>clearTimeout(pressT));lmap.on('contextmenu',e=>addCP(e.latlng));}
+function focusMap(c,t,s,id,k){go('map');setTimeout(()=>{initMap();lmap.invalidateSize();lmap.setView(toLL(c),0.8);gpsLayer.clearLayers();L.polyline([toLL([950,868]),toLL(c)],{color:'#ff3b9a',weight:4,dashArray:'9,7'}).addTo(gpsLayer);openPinSheet(t,s,id,k);},80);}
+function openPinSheet(t,s,id,k){if(k==='cp'){openSheet(`<strong>${t}</strong><button class="gps-cta" style="width:100%;margin-top:12px;border-color:var(--red);color:#fca5a5;" onclick="state.customPins=state.customPins.filter(x=>x.id!=='${id}');save();closeSheet();renderAll();">Eliminar marcador</button>`);return;}const arr=k==='m'?state.doneM:k==='e'?state.doneE:state.visitedP,dn=arr.includes(id);openSheet(`<div style="display:flex;justify-content:space-between;"><strong>${t}</strong><button onclick="closeSheet()" style="background:none;border:none;color:#fff;font-size:18px;">✕</button></div><p style="font-size:13px;color:var(--muted);margin:8px 0 14px;">${s}</p><button class="play-cta" style="width:100%" onclick="toggleAny('${k}','${id}');closeSheet();">${dn?'✓ Completado / Visitado':'Marcar como completado / visitado'}</button>`);}
+function setFilter(f){state.mapFilter=f;document.querySelectorAll('#map-chips .chip').forEach(c=>c.classList.toggle('on',c.dataset.f===f));renderMap();}
+function toggleAllMap(){state.showAllMap=!state.showAllMap;save();renderMap();}
+document.querySelectorAll('#map-chips .chip').forEach(c=>c.onclick=()=>setFilter(c.dataset.f));
+const cSt={heist:['#ff3b9a',IC.heist],activity:['#fbbf24',IC.play],car:['#34d399',IC.car],food:['#f472b6',IC.food],poi:['#38bdf8',IC.pin],workshop:['#fb923c',IC.wrench],garage:['#00e5ff',IC.garage],shop:['#a855f7',IC.shop],gun:['#ef4444',IC.gun]};
+function renderMap(){
+  const mp=document.getElementById('btn-prog-mode');mp.textContent=state.showAllMap?'Todo Leonida':'Mi progreso';mp.classList.toggle('all',state.showAllMap);
+  if(!clusterG)return;clusterG.clearLayers();let vc=0;const q=(document.getElementById('g-search').value||'').toLowerCase();
+  if(state.mapFilter==='all'||state.mapFilter==='story'){D.missions.forEach(m=>{if(!isUnl(m)||(state.spoiler&&m.spoiler)||(q&&!m.title.toLowerCase().includes(q)))return;vc++;const ic=L.divIcon({className:'',iconSize:[28,28],iconAnchor:[14,14],html:`<div style="width:28px;height:28px;border-radius:8px;background:${m.type==='side'?'#0b0812':'#ff3b9a'};color:${m.type==='side'?'#ff3b9a':'#0b0812'};border:2px solid #fff;font:700 13px sans-serif;display:flex;align-items:center;justify-content:center;${state.doneM.includes(m.id)?'opacity:.35':''}">${m.l}</div>`});L.marker(toLL(m.coords),{icon:ic}).addTo(clusterG).on('click',()=>focusMap(m.coords,m.title,`Cap.${m.ch} · ${m.reg}`,m.id,'m'));});}
+  D.places.forEach(p=>{if(!isUnl(p)||(state.mapFilter!=='all'&&state.mapFilter!==p.cat)||(q&&!p.name.toLowerCase().includes(q)&&!p.sub.toLowerCase().includes(q)))return;vc++;const st=cSt[p.cat]||['#fff',IC.pin];const ic=L.divIcon({className:'',iconSize:[28,28],iconAnchor:[14,14],html:`<div style="width:28px;height:28px;border-radius:50%;background:${st[0]};color:#0b0812;border:2px solid #fff;display:flex;align-items:center;justify-content:center;${state.visitedP.includes(p.id)?'opacity:.35':''}">${st[1]}</div>`});L.marker(toLL(p.coords),{icon:ic}).addTo(clusterG).on('click',()=>focusMap(p.coords,p.name,p.sub,p.id,'p'));});
+  if(state.mapFilter==='all'||state.mapFilter==='exclusive'){allEx().forEach(e=>{if(!isUnl(e)||(state.spoiler&&e.sp)||(q&&!e.name.toLowerCase().includes(q)))return;vc++;const ic=L.divIcon({className:'',iconSize:[22,22],iconAnchor:[11,11],html:`<div style="width:22px;height:22px;border-radius:50%;background:#fbbf24;color:#0b0812;border:2px solid #fff;display:flex;align-items:center;justify-content:center;${state.doneE.includes(e.id)?'opacity:.35':''}">${IC.hg}</div>`});L.marker(toLL(e.coords),{icon:ic}).addTo(clusterG).on('click',()=>focusMap(e.coords,e.name,`${e.win} · ${e.desc}`,e.id,'e'));});}
+  if(state.mapFilter==='all'||state.mapFilter==='custom'){state.customPins.forEach(cp=>{vc++;const ic=L.divIcon({className:'',iconSize:[24,24],iconAnchor:[12,12],html:`<div style="width:24px;height:24px;border-radius:50%;background:#00e5ff;color:#0b0812;border:2px solid #fff;display:flex;align-items:center;justify-content:center;">${IC.pin}</div>`});L.marker(toLL(cp.coords),{icon:ic}).addTo(clusterG).on('click',()=>openPinSheet(cp.name,'',cp.id,'cp'));});}
+  document.getElementById('map-vis-pill').textContent=`${vc} en mapa (${state.showAllMap?'Todo':'Progreso'})`;
+}
+
+function addNote(){const i=document.getElementById('note-in'),t=(i.value||'').trim();if(!t)return;state.notes.unshift({id:'n'+Date.now(),t,d:false});i.value='';save();renderNotes();}
+function renderNotes(){document.getElementById('notes-list').innerHTML=state.notes.length?state.notes.map(n=>`<div class="card" style="display:flex;align-items:center;gap:10px;"><div class="chk ${n.d?'on':''}" onclick="state.notes=state.notes.map(x=>x.id==='${n.id}'?{...x,d:!x.d}:x);save();renderNotes();">${n.d?'✓':''}</div><span style="flex:1;${n.d?'text-decoration:line-through;opacity:.5':''}">${n.t}</span><button onclick="state.notes=state.notes.filter(x=>x.id!=='${n.id}');save();renderNotes();" style="background:none;border:none;color:var(--red);">✕</button></div>`).join(''):'<p style="color:var(--muted);text-align:center;margin-top:20px;">Sin notas guardadas.</p>';}
+document.querySelectorAll('#ch-tabs .tab').forEach(t=>t.onclick=()=>{state.chTab=t.dataset.ct;document.querySelectorAll('#ch-tabs .tab').forEach(x=>x.classList.toggle('on',x.dataset.ct===state.chTab));renderCheats();});
+function renderCheats(){const ps=state.plat==='ps5',tA=ps?'L1':'LB',tB=ps?'R1':'RB';document.getElementById('p-ps5').className='plat-b '+(ps?'ps':'');document.getElementById('p-xb').className='plat-b '+(!ps?'xb':'');document.getElementById('cheats-body').innerHTML=D.cheats.filter(c=>state.chTab==='all'||c.cat===state.chTab).map(c=>`<div class="card"><div style="display:flex;justify-content:space-between;"><strong>${c.name}</strong><div class="chk ${state.doneC.includes(c.id)?'on':''}" onclick="toggleAny('c','${c.id}')">${state.doneC.includes(c.id)?'✓':''}</div></div><div style="margin:6px 0;"><span class="k">MÓVIL ↑</span><span class="k">${tA}</span><span class="k">${tB}</span>${c.seq.map(a=>`<span class="k" style="color:var(--pink)">${a}</span>`).join('')}</div><small style="color:var(--muted);">${c.req}</small></div>`).join('');}
+function openSettings(){openSheet(`<div style="display:flex;justify-content:space-between;margin-bottom:12px;"><strong>Ajustes y Copia</strong><button onclick="closeSheet()" style="background:none;border:none;color:#fff;font-size:18px;">✕</button></div><div class="card" style="display:flex;justify-content:space-between;align-items:center;" onclick="state.spoiler=!state.spoiler;save();openSettings();renderAll();"><span>Modo sin destripes</span><span class="badge ${state.spoiler?'b-p':'b-c'}">${state.spoiler?'Activado':'Desactivado'}</span></div><div class="card"><strong>Copia de seguridad</strong><input class="in-box" id="bk-box" value='${JSON.stringify({m:state.doneM,s:state.doneS,e:state.doneE,r:state.doneR,v:state.visitedP,c:state.doneC,n:state.notes,p:state.customPins})}'/><div style="display:flex;gap:8px;"><button class="gps-cta" style="flex:1" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('bk-box').value)">Copiar</button><button class="play-cta" style="flex:1" onclick="try{const d=JSON.parse(document.getElementById('bk-box').value);state.doneM=d.m||[];state.doneS=d.s||[];state.doneE=d.e||[];state.doneR=d.r||[];state.visitedP=d.v||[];state.doneC=d.c||[];state.notes=d.n||[];state.customPins=d.p||[];save();closeSheet();renderAll();}catch{}">Restaurar</button></div></div><button class="gps-cta" style="width:100%;border-color:var(--red);color:#fca5a5;" onclick="if(confirm('¿Reiniciar todo?')){state.doneM=[];state.doneS=[];state.doneE=[];state.doneR=[];state.visitedP=[];state.doneC=[];state.notes=[];state.customPins=[];save();closeSheet();renderAll();}">Reiniciar partida</button>`);}
+function runSearch(q){q=q.trim().toLowerCase();if(!q){if(state.view==='map')renderMap();return;}if(state.view==='map'){renderMap();return;}const h=[...D.missions.filter(m=>m.title.toLowerCase().includes(q)).map(m=>`<div class="card" onclick="closeSheet();focusMap([${m.coords}],'${m.title.replace(/'/g,"")}','Cap.${m.ch}','${m.id}','m')"><strong>${m.title}</strong><div style="font-size:11.5px;color:var(--muted)">Misión</div></div>`),...D.places.filter(p=>p.name.toLowerCase().includes(q)||p.sub.toLowerCase().includes(q)).map(p=>`<div class="card" onclick="closeSheet();state.showAllMap=true;focusMap([${p.coords}],'${p.name.replace(/'/g,"")}','${p.sub.replace(/'/g,"")}','${p.id}','p')"><strong>${p.name}</strong><div style="font-size:11.5px;color:var(--muted)">${p.sub}</div></div>`),...D.guides.filter(g=>g.title.toLowerCase().includes(q)).map(g=>`<div class="card" onclick="openGuide('${g.id}')"><strong>${g.title}</strong><div style="font-size:11.5px;color:var(--muted)">Guía</div></div>`)];openSheet(`<div style="display:flex;justify-content:space-between;margin-bottom:8px;"><strong>Resultados</strong><button onclick="closeSheet()" style="background:none;border:none;color:#fff;">✕</button></div>${h.join('')||'Sin resultados'}`);}
+async function loadLive(){try{const r=await fetch('novedades.json?t='+Date.now());if(r.ok){const n=await r.json();if(Array.isArray(n.eventos))n.eventos.forEach(ev=>{if(!D.guides.some(g=>g.id===ev.id))D.guides.unshift({id:ev.id,cat:'noticias',tag:ev.tipo||'EVENTO',title:ev.titulo,desc:ev.desc,coords:ev.coords||null});});if(Array.isArray(n.nuevosLugares))n.nuevosLugares.forEach(p=>{if(!D.places.some(x=>x.id===p.id))D.places.push(p);});renderAll();}}catch{}}
+function renderAll(){renderHome();renderMissions();renderNotes();renderCheats();renderMap();}
+renderAll();loadLive();
+</script>
+</body>
+</html>
