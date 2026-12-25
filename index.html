@@ -10,10 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600&family=Plus+Jakarta+Sans:wght@400;600;700&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="estilo.css" />
-  <style>
-    .hero-art img.duo-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;-webkit-mask-image:linear-gradient(180deg,#000 50%,transparent 100%);mask-image:linear-gradient(180deg,#000 50%,transparent 100%);}
-    .hero-art::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,13,25,0.06) 35%,rgba(18,13,25,0.88) 100%);pointer-events:none;}
-  </style>
+  <style>.hero-art{background:linear-gradient(135deg,rgba(196,181,253,.32),rgba(249,168,212,.28),rgba(253,186,116,.22));}.hero-art img.duo-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;-webkit-mask-image:linear-gradient(180deg,#000 50%,transparent 100%);mask-image:linear-gradient(180deg,#000 50%,transparent 100%);}.hero-art::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,13,25,.06) 35%,rgba(18,13,25,.88) 100%);pointer-events:none;}</style>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
   <script src="datos.js"></script>
@@ -22,36 +19,25 @@
 <div class="shell">
   <header class="top-bar">
     <button class="c-btn" id="btn-back" style="display:none;" onclick="goBack()"></button>
-    <button class="c-btn" id="btn-logo" style="padding:0;overflow:hidden;" onclick="go('home')"><img src="portada.jpg" alt="" style="width:100%;height:100%;object-fit:cover;object-position:50% 20%;" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='portada.png';}else if(this.dataset.f=='1'){this.dataset.f=2;this.src='portada.jpeg';}else{this.parentNode.innerHTML=IC.m;}" /></button>
+    <button class="c-btn" id="btn-logo" style="padding:0;overflow:hidden;" onclick="go('home')"><img src="portada.JPG" alt="" style="width:100%;height:100%;object-fit:cover;object-position:50% 20%;" onerror="this.style.display='none';this.parentNode.innerHTML=IC.m;" /></button>
     <input class="g-search" id="g-search" placeholder="Una misión, un lugar, un truco..." oninput="runSearch(this.value)" />
     <button class="c-btn" id="btn-set" onclick="openSettings()"></button>
   </header>
 
   <section class="view active" id="v-home">
-    <div class="hero-art" style="height:225px;">
-      <img class="duo-bg" src="portada.jpg" alt="Portada GTA VI" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='portada.png';}else if(this.dataset.f=='1'){this.dataset.f=2;this.src='portada.jpeg';}" />
-      <div class="hero-art-txt"><div><small style="font:700 10.5px var(--fm);color:var(--pink);letter-spacing:.12em;">PULSO VICE · LEONIDA</small><h1 style="margin-top:4px;">Guía GTA VI</h1></div></div>
-    </div>
-    <div class="rec-card">
-      <div class="rec-head" id="rec-head"></div>
-      <div class="rec-list" id="rec-home"></div>
-      <div class="rec-foot" onclick="openAllRecs()"><span id="rec-foot">Ver recomendaciones</span><span>›</span></div>
-    </div>
+    <div class="hero-art" style="height:225px;"><img class="duo-bg" src="portada.JPG" alt="" onerror="this.style.display='none'" /><div class="hero-art-txt"><div><small style="font:700 10.5px var(--fm);color:var(--pink);letter-spacing:.12em;">PULSO VICE · LEONIDA</small><h1 style="margin-top:4px;">Guía GTA VI</h1></div></div></div>
+    <div class="rec-card"><div class="rec-head" id="rec-head"></div><div class="rec-list" id="rec-home"></div><div class="rec-foot" onclick="openAllRecs()"><span id="rec-foot">Ver recomendaciones</span><span>›</span></div></div>
     <div class="hero-btns"><button class="play-cta" id="btn-cont"></button><button class="gps-cta" id="btn-gps"></button></div>
     <div class="terr-row" id="terr-row"></div>
     <div class="char-box" id="prog-card"></div>
-    <div class="sec-hdr">Explorar</div>
-    <div class="exp-grid" id="exp-grid"></div>
+    <div class="sec-hdr">Explorar</div><div class="exp-grid" id="exp-grid"></div>
     <div class="sec-hdr">Guías y Actualidad</div>
     <div class="tabs" id="g-tabs"><button class="tab on" data-g="all">Todas</button><button class="tab" data-g="noticias">Noticias</button><button class="tab" data-g="dinero">Dinero</button><button class="tab" data-g="coches">Coches</button><button class="tab" data-g="armas">Armas</button><button class="tab" data-g="historia">Historia</button></div>
     <div id="guides-feed"></div>
   </section>
 
   <section class="view" id="v-missions">
-    <div class="hero-art" style="height:145px;margin-bottom:10px;">
-      <img class="duo-bg" src="portada.jpg" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='portada.png';}else if(this.dataset.f=='1'){this.dataset.f=2;this.src='portada.jpeg';}" />
-      <div class="hero-art-txt"><h1>MISIONES</h1><span id="m-prog-lbl" style="font:700 15px var(--fm);color:var(--pink);">0/0</span></div>
-    </div>
+    <div class="hero-art" style="height:145px;margin-bottom:10px;"><img class="duo-bg" src="portada.JPG" alt="" onerror="this.style.display='none'" /><div class="hero-art-txt"><h1>MISIONES</h1><span id="m-prog-lbl" style="font:700 15px var(--fm);color:var(--pink);">0/0</span></div></div>
     <div class="ch-bars" id="ch-bars"></div>
     <div class="tabs" id="m-type-tabs"><button class="tab on" data-mt="all">Todas</button><button class="tab" data-mt="main">Principales</button><button class="tab" data-mt="side">Secundarias</button><button class="tab" data-mt="todo" id="t-todo">Pendientes</button></div>
     <div id="active-m-box"></div>
@@ -61,90 +47,39 @@
 
   <section class="view view-map" id="v-map">
     <div id="lmap"></div>
-    <div class="map-top">
-      <div class="map-r1"><div class="seg"><button class="on" id="seg-m"></button><button id="seg-l" onclick="go('missions')"></button></div><button class="mode-pill" id="btn-prog-mode" onclick="toggleAllMap()"></button></div>
-      <div class="chips" id="map-chips"></div>
-    </div>
+    <div class="map-top"><div class="map-r1"><div class="seg"><button class="on" id="seg-m"></button><button id="seg-l" onclick="go('missions')"></button></div><button class="mode-pill" id="btn-prog-mode" onclick="toggleAllMap()"></button></div><div class="chips" id="map-chips"></div></div>
     <div class="zooms"><button class="z-c" onclick="lmap&&lmap.zoomIn()">+</button><button class="z-c" onclick="lmap&&lmap.zoomOut()">−</button><button class="z-c" id="z-fit" onclick="lmap&&lmap.fitBounds([[0,0],[1000,1600]])"></button></div>
     <div class="map-bot"><button class="chip" id="map-vis-pill" onclick="openSettings()"></button></div>
   </section>
 
-  <section class="view" id="v-notes">
-    <h1 class="title">Mis <span>Notas</span></h1>
-    <div class="card"><input class="in-box" id="note-in" placeholder="Apunta código, coche o recordatorio..." /><button class="play-cta" style="width:100%;" onclick="addNote()">Guardar nota</button></div>
-    <div id="notes-list"></div>
-  </section>
-
-  <section class="view" id="v-cheats">
-    <h1 class="title">Trucos <span>PS5 / Xbox</span></h1>
-    <div class="tip-panel">Guarda tu partida antes de usar trucos: bloquean Trofeos/Logros y el autoguardado en esa sesión.</div>
-    <div class="plat-row"><button class="plat-b ps" id="p-ps5" onclick="state.plat='ps5';save();renderCheats()">PlayStation 5 (L1+R1)</button><button class="plat-b" id="p-xb" onclick="state.plat='xbox';save();renderCheats()">Xbox Series X|S (LB+RB)</button></div>
-    <div class="tabs" id="ch-tabs"><button class="tab on" data-ct="all">Todos</button><button class="tab" data-ct="player">Jugador</button><button class="tab" data-ct="combat">Combate</button><button class="tab" data-ct="vehicle">Vehículos</button></div>
-    <div id="cheats-body"></div>
-  </section>
-
+  <section class="view" id="v-notes"><h1 class="title">Mis <span>Notas</span></h1><div class="card"><input class="in-box" id="note-in" placeholder="Apunta código, coche o recordatorio..." /><button class="play-cta" style="width:100%;" onclick="addNote()">Guardar nota</button></div><div id="notes-list"></div></section>
+  <section class="view" id="v-cheats"><h1 class="title">Trucos <span>PS5 / Xbox</span></h1><div class="tip-panel">Guarda tu partida antes de usar trucos: bloquean Trofeos/Logros y el autoguardado.</div><div class="plat-row"><button class="plat-b ps" id="p-ps5" onclick="state.plat='ps5';save();renderCheats()">PlayStation 5 (L1+R1)</button><button class="plat-b" id="p-xb" onclick="state.plat='xbox';save();renderCheats()">Xbox Series X|S (LB+RB)</button></div><div class="tabs" id="ch-tabs"><button class="tab on" data-ct="all">Todos</button><button class="tab" data-ct="player">Jugador</button><button class="tab" data-ct="combat">Combate</button><button class="tab" data-ct="vehicle">Vehículos</button></div><div id="cheats-body"></div></section>
   <div class="dock-wrap"><nav class="dock" id="dock-nav"></nav></div>
   <div class="sheet" id="sheet"></div>
 </div>
 <script>
 const D=window.LEONIDA_DATA||{chapters:{},recs:[],missions:[],places:[],guides:[],cheats:[]};
 const S=(d,z=14)=>`<span class="ico"><svg width="${z}" height="${z}" viewBox="0 0 24 24" fill="currentColor">${d}</svg></span>`;
-const IC={
-  back:S('<path d="M15.4 7.4L14 6l-6 6 6 6 1.4-1.4L10.8 12z"/>',20),
-  gear:S('<path d="M19.1 12.9c.1-.6.1-1.2 0-1.9l2-1.6-2-3.4-2.4 1c-.5-.4-1-.7-1.6-.9l-.4-2.5h-3.8l-.4 2.5c-.6.2-1.1.5-1.6.9l-2.4-1-2 3.4 2 1.6c-.1.6-.1 1.2 0 1.9l-2 1.6 2 3.4 2.4-1c.5.4 1 .7 1.6.9l.4 2.5h3.8l.4-2.5c.6-.2 1.1-.5 1.6-.9l2.4 1 2-3.4-2-1.6zM12 15.6A3.6 3.6 0 1115.6 12 3.6 3.6 0 0112 15.6z"/>',18),
-  lock:S('<path d="M18 8h-1V6a5 5 0 00-10 0v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-9-2a3 3 0 016 0v2H9V6z"/>',12),
-  unlock:S('<path d="M18 8h-1V6a5 5 0 00-9.8-1.3l1.9.5A3 3 0 0115 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z"/>',12),
-  m:S('<path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2L5.8 21 7 14.2 2 9.3l6.9-1z"/>',16),
-  map:S('<path d="M15 5.1L9 3 3 5v15l6-2 6 2 6-2V3l-6 2.1z"/>',16),
-  pad:S('<path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2z"/>',16),
-  note:S('<path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6z"/>',16),
-  home:S('<path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>',16),
-  bulb:S('<path d="M9 21h6v-1H9v1zm3-19a7 7 0 00-4 12.7V17h8v-2.3A7 7 0 0012 2z"/>',13),
-  check:S('<path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/>',12),
-  play:S('<path d="M8 5v14l11-7z"/>',14),
-  gps:S('<path d="M12 8a4 4 0 100 8 4 4 0 000-8zm8.9 3A9 9 0 0013 3.1V1h-2v2.1A9 9 0 003.1 11H1v2h2.1A9 9 0 0011 20.9V23h2v-2.1A9 9 0 0020.9 13H23v-2h-2.1z"/>',14),
-  heist:S('<path d="M11.8 10.9c-2.3-.6-3-1.2-3-2.1 0-1.1 1-1.9 2.7-1.9 1.8 0 2.4.9 2.5 2.1h2.2c-.1-1.7-1.1-3.3-3.2-3.8V3h-3v2.2C8.1 5.6 6.5 6.8 6.5 8.8c0 2.3 1.9 3.5 4.7 4.1 2.5.6 3 1.5 3 2.4 0 .7-.5 1.8-2.7 1.8-2.1 0-2.9-.9-3-2.1H6.3c.1 2.2 1.8 3.4 3.7 3.8V21h3v-2.1c2-.4 3.5-1.5 3.5-3.6 0-2.8-2.4-3.8-4.7-4.4z"/>',14),
-  car:S('<path d="M18.9 6c-.2-.6-.8-1-1.4-1h-11c-.7 0-1.2.4-1.4 1L3 12v8h2v-1h14v1h2v-8l-2.1-6z"/>',14),
-  gun:S('<path d="M7 5h14v4h-3l-1 4h-3l-1-4h-3l-2 9H4l2-9H3V5h4z"/>',14),
-  food:S('<path d="M11 9H9V2H7v7H5V2H3v7c0 2.1 1.7 3.8 3.8 4V22h2.5v-9c2-.2 3.7-1.9 3.7-4V2h-2v7zm5-3v8h2.5v8H21V2c-2.8 0-5 2.2-5 4z"/>',14),
-  wrench:S('<path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1 3.8-3.7z"/>',14),
-  garage:S('<path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3z"/>',14),
-  shop:S('<path d="M18 6h-2c0-2.2-1.8-4-4-4S8 3.8 8 6H6c-1.1 0-2 .9-2 2v12h16V8c0-1.1-.9-2-2-2z"/>',14),
-  pin:S('<path d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7z"/>',14),
-  hg:S('<path d="M6 2v6l4 4-4 4v6h12v-6l-4-4 4-4V2H6z"/>',12),
-  fit:S('<path d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"/>',16)
-};
-
-document.getElementById('btn-back').innerHTML=IC.back;
-document.getElementById('btn-set').innerHTML=IC.gear;
-document.getElementById('seg-m').innerHTML=IC.map+' Mapa';
-document.getElementById('seg-l').innerHTML=IC.m+' Lista';
-document.getElementById('z-fit').innerHTML=IC.fit;
+const IC={back:S('<path d="M15.4 7.4L14 6l-6 6 6 6 1.4-1.4L10.8 12z"/>',20),gear:S('<path d="M19.1 12.9c.1-.6.1-1.2 0-1.9l2-1.6-2-3.4-2.4 1c-.5-.4-1-.7-1.6-.9l-.4-2.5h-3.8l-.4 2.5c-.6.2-1.1.5-1.6.9l-2.4-1-2 3.4 2 1.6c-.1.6-.1 1.2 0 1.9l-2 1.6 2 3.4 2.4-1c.5.4 1 .7 1.6.9l.4 2.5h3.8l.4-2.5c.6-.2 1.1-.5 1.6-.9l2.4 1 2-3.4-2-1.6zM12 15.6A3.6 3.6 0 1115.6 12 3.6 3.6 0 0112 15.6z"/>',18),lock:S('<path d="M18 8h-1V6a5 5 0 00-10 0v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-9-2a3 3 0 016 0v2H9V6z"/>',12),unlock:S('<path d="M18 8h-1V6a5 5 0 00-9.8-1.3l1.9.5A3 3 0 0115 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z"/>',12),m:S('<path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2L5.8 21 7 14.2 2 9.3l6.9-1z"/>',16),map:S('<path d="M15 5.1L9 3 3 5v15l6-2 6 2 6-2V3l-6 2.1z"/>',16),pad:S('<path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2z"/>',16),note:S('<path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6z"/>',16),home:S('<path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>',16),bulb:S('<path d="M9 21h6v-1H9v1zm3-19a7 7 0 00-4 12.7V17h8v-2.3A7 7 0 0012 2z"/>',13),check:S('<path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/>',12),play:S('<path d="M8 5v14l11-7z"/>',14),gps:S('<path d="M12 8a4 4 0 100 8 4 4 0 000-8zm8.9 3A9 9 0 0013 3.1V1h-2v2.1A9 9 0 003.1 11H1v2h2.1A9 9 0 0011 20.9V23h2v-2.1A9 9 0 0020.9 13H23v-2h-2.1z"/>',14),heist:S('<path d="M11.8 10.9c-2.3-.6-3-1.2-3-2.1 0-1.1 1-1.9 2.7-1.9 1.8 0 2.4.9 2.5 2.1h2.2c-.1-1.7-1.1-3.3-3.2-3.8V3h-3v2.2C8.1 5.6 6.5 6.8 6.5 8.8c0 2.3 1.9 3.5 4.7 4.1 2.5.6 3 1.5 3 2.4 0 .7-.5 1.8-2.7 1.8-2.1 0-2.9-.9-3-2.1H6.3c.1 2.2 1.8 3.4 3.7 3.8V21h3v-2.1c2-.4 3.5-1.5 3.5-3.6 0-2.8-2.4-3.8-4.7-4.4z"/>',14),car:S('<path d="M18.9 6c-.2-.6-.8-1-1.4-1h-11c-.7 0-1.2.4-1.4 1L3 12v8h2v-1h14v1h2v-8l-2.1-6z"/>',14),gun:S('<path d="M7 5h14v4h-3l-1 4h-3l-1-4h-3l-2 9H4l2-9H3V5h4z"/>',14),food:S('<path d="M11 9H9V2H7v7H5V2H3v7c0 2.1 1.7 3.8 3.8 4V22h2.5v-9c2-.2 3.7-1.9 3.7-4V2h-2v7zm5-3v8h2.5v8H21V2c-2.8 0-5 2.2-5 4z"/>',14),wrench:S('<path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1 3.8-3.7z"/>',14),garage:S('<path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3z"/>',14),shop:S('<path d="M18 6h-2c0-2.2-1.8-4-4-4S8 3.8 8 6H6c-1.1 0-2 .9-2 2v12h16V8c0-1.1-.9-2-2-2z"/>',14),pin:S('<path d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7z"/>',14),hg:S('<path d="M6 2v6l4 4-4 4v6h12v-6l-4-4 4-4V2H6z"/>',12),fit:S('<path d="M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z"/>',16)};
+document.getElementById('btn-back').innerHTML=IC.back;document.getElementById('btn-set').innerHTML=IC.gear;document.getElementById('seg-m').innerHTML=IC.map+' Mapa';document.getElementById('seg-l').innerHTML=IC.m+' Lista';document.getElementById('z-fit').innerHTML=IC.fit;
 document.getElementById('dock-nav').innerHTML=`<button class="d-btn on" data-go="home">${IC.home}Inicio</button><button class="d-btn" data-go="missions">${IC.m}Misiones</button><button class="d-btn" data-go="map">${IC.map}Mapa</button><button class="d-btn" data-go="notes">${IC.note}Notas</button><button class="d-btn" data-go="cheats">${IC.pad}Trucos</button>`;
 document.getElementById('map-chips').innerHTML=`<button class="chip on" data-f="all">Todos</button><button class="chip" data-f="story">${IC.m} Misiones</button><button class="chip" data-f="heist">${IC.heist} Atracos</button><button class="chip" data-f="activity">${IC.play} Actividades</button><button class="chip" data-f="car">${IC.car} Coches</button><button class="chip" data-f="food">${IC.food} Restaurantes</button><button class="chip" data-f="poi">${IC.pin} Lugares</button><button class="chip" data-f="workshop">${IC.wrench} Talleres</button><button class="chip" data-f="garage">${IC.garage} Garajes</button><button class="chip" data-f="shop">${IC.shop} Tiendas</button><button class="chip" data-f="gun">${IC.gun} Armerías</button><button class="chip" data-f="exclusive">${IC.hg} Perdibles</button><button class="chip" data-f="custom">${IC.pin} Mis Pines</button>`;
 
-const SK='pulso_vice_v3',mem={};
-const loadS=()=>{try{return JSON.parse(localStorage.getItem(SK)||'{}');}catch{return mem;}};
-const saveS=o=>{try{localStorage.setItem(SK,JSON.stringify(o));}catch{Object.assign(mem,o);}};
+const SK='pulso_vice_v3',mem={};const loadS=()=>{try{return JSON.parse(localStorage.getItem(SK)||'{}');}catch{return mem;}};const saveS=o=>{try{localStorage.setItem(SK,JSON.stringify(o));}catch{Object.assign(mem,o);}};
 const state=Object.assign({doneM:[],doneS:[],doneE:[],doneR:[],visitedP:[],doneC:[],customPins:[],notes:[],pinnedM:null,spoiler:false,showAllMap:false,mapFilter:'all',gTab:'all',mType:'all',mCh:0,chTab:'all',plat:'ps5',view:'home',hist:[]},loadS());
 const save=()=>saveS({doneM:state.doneM,doneS:state.doneS,doneE:state.doneE,doneR:state.doneR,visitedP:state.visitedP,doneC:state.doneC,customPins:state.customPins,notes:state.notes,pinnedM:state.pinnedM,spoiler:state.spoiler,showAllMap:state.showAllMap,plat:state.plat});
 const isUnl=it=>state.showAllMap||it.unlockAt==='start'||state.doneM.includes(it.unlockAt);
 const curM=()=>(state.pinnedM&&D.missions.find(m=>m.id===state.pinnedM))||D.missions.find(m=>m.type==='main'&&!state.doneM.includes(m.id))||D.missions.find(m=>!state.doneM.includes(m.id))||D.missions[0]||{id:'m1',title:'Prólogo',ch:1,reg:'Leonida',tips:[],steps:[],excl:[],coords:[950,868]};
 const allEx=()=>D.missions.flatMap(m=>(m.excl||[]).map(e=>({...e,mId:m.id,sp:m.spoiler,unlockAt:m.unlockAt})));
-
 function go(v,noH){if(!noH&&state.view!==v)state.hist.push(state.view);state.view=v;document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='v-'+v));document.querySelectorAll('.d-btn').forEach(b=>b.classList.toggle('on',b.dataset.go===v));document.getElementById('btn-back').style.display=v==='home'?'none':'flex';document.getElementById('btn-logo').style.display=v==='home'?'flex':'none';if(v==='map')setTimeout(()=>{initMap();lmap.invalidateSize();renderMap();},60);renderAll();}
-const goBack=()=>go(state.hist.pop()||'home',true);
-document.querySelectorAll('.d-btn').forEach(b=>b.onclick=()=>go(b.dataset.go));
-const closeSheet=()=>document.getElementById('sheet').classList.remove('open');
-const openSheet=h=>{const s=document.getElementById('sheet');s.innerHTML=h;s.classList.add('open');};
+const goBack=()=>go(state.hist.pop()||'home',true);document.querySelectorAll('.d-btn').forEach(b=>b.onclick=()=>go(b.dataset.go));
+const closeSheet=()=>document.getElementById('sheet').classList.remove('open');const openSheet=h=>{const s=document.getElementById('sheet');s.innerHTML=h;s.classList.add('open');};
 function toggleAny(k,id){const key=k==='m'?'doneM':k==='e'?'doneE':k==='c'?'doneC':k==='r'?'doneR':'visitedP';state[key]=state[key].includes(id)?state[key].filter(x=>x!==id):[...state[key],id];if(k==='m'&&state.pinnedM===id&&state.doneM.includes(id))state.pinnedM=null;save();renderAll();}
 
 function renderHome(){
   const nextM=curM(),mT=(state.spoiler&&nextM.spoiler)?`Misión del Cap. ${nextM.ch}`:nextM.title;
   document.getElementById('rec-head').innerHTML=`<small>${IC.bulb} ANTES DE TU PRÓXIMA MISIÓN · CAP. ${nextM.ch}</small><h2>${mT}</h2>`;
-  const ex=(nextM.excl||[])[0];
-  const rPool=(D.recs||[]).filter(r=>!state.doneR.includes(r.id)&&(r.m===nextM.id||r.ch===nextM.ch));
-  const rAlt=rPool[0]||(D.recs||[]).find(r=>!state.doneR.includes(r.id));
+  const ex=(nextM.excl||[])[0],rPool=(D.recs||[]).filter(r=>!state.doneR.includes(r.id)&&(r.m===nextM.id||r.ch===nextM.ch)),rAlt=rPool[0]||(D.recs||[]).find(r=>!state.doneR.includes(r.id));
   const row2=ex&&!(state.spoiler&&nextM.spoiler)?`<div class="rec-row" onclick="focusMap([${ex.coords}],'${ex.name.replace(/'/g,"")}','${ex.win} · ${ex.desc}','${ex.id}','e')"><div class="seal" style="background:var(--pink);color:#191022">${IC.hg}</div><div><h3>Perdible: ${ex.name}</h3><p>${ex.win} · ${ex.desc}</p></div></div>`:(rAlt?`<div class="rec-row" onclick="${rAlt.coords?`focusMap([${rAlt.coords}],'${rAlt.title.replace(/'/g,"")}','${rAlt.desc.replace(/'/g,"")}','${rAlt.id}','p')`:'openAllRecs()'}"><div class="seal">${IC.check}</div><div><h3>${rAlt.title}</h3><p>${rAlt.desc}</p></div></div>`:'');
   const row3=nextM.unlocks&&!(state.spoiler&&nextM.spoiler)?`<div class="rec-row" onclick="go('missions')"><div class="seal" style="background:var(--cyan)">${IC.unlock}</div><div><h3>Al completar ${mT}</h3><p>Desbloquea: ${nextM.unlocks}.</p></div></div>`:'';
   document.getElementById('rec-home').innerHTML=`<div class="rec-row" onclick="go('missions')"><div class="seal">${IC.bulb}</div><div><h3>Consejo clave para ${mT}</h3><p>${(state.spoiler&&nextM.spoiler)?'Oculto por modo sin destripes.':(nextM.tips||[''])[0]}</p></div></div>`+row2+row3;
@@ -153,34 +88,22 @@ function renderHome(){
   document.getElementById('btn-gps').innerHTML=`${IC.gps} Ruta`;document.getElementById('btn-gps').onclick=()=>focusMap(nextM.coords,nextM.title,nextM.reg,nextM.id,'m');
   const opPG=state.doneM.includes('m10'),opVC=state.doneM.includes('m12');
   document.getElementById('terr-row').innerHTML=`<span class="terr-pill open">${IC.unlock} Key Lento</span><span class="terr-pill ${opPG?'open':''}">${opPG?IC.unlock:IC.lock} Port Gellhorn</span><span class="terr-pill ${opVC?'open':''}">${opVC?IC.unlock:IC.lock} Vice City</span>`;
-
-  const totM=Math.max(1,D.missions.length),totE=Math.max(1,allEx().length),totP=Math.max(1,D.places.length);
-  const pM=Math.round(state.doneM.length/totM*100),pE=Math.round(state.doneE.length/totE*100),pP=Math.round(state.visitedP.length/totP*100);
-  const pend=(totM-state.doneM.length)+(D.recs.length-state.doneR.length);
+  const totM=Math.max(1,D.missions.length),totE=Math.max(1,allEx().length),totP=Math.max(1,D.places.length),pM=Math.round(state.doneM.length/totM*100),pE=Math.round(state.doneE.length/totE*100),pP=Math.round(state.visitedP.length/totP*100),pend=(totM-state.doneM.length)+(D.recs.length-state.doneR.length);
   document.getElementById('prog-card').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong style="font:700 13.5px var(--fd);">Tu Avance en Leonida</strong><button class="badge b-p" style="border:none;cursor:pointer;" onclick="state.mType='todo';go('missions')">${pend} pendientes ›</button></div><div class="vitals"><div class="vital" style="color:var(--pink)">HISTORIA ${state.doneM.length}/${totM}<div class="v-bar"><i style="width:${pM}%;background:var(--pink)"></i></div></div><div class="vital" style="color:var(--amber)">PERDIBLES ${state.doneE.length}/${totE}<div class="v-bar"><i style="width:${pE}%;background:var(--amber)"></i></div></div><div class="vital" style="color:var(--emerald)">MAPA ${state.visitedP.length}/${totP}<div class="v-bar"><i style="width:${pP}%;background:var(--emerald)"></i></div></div></div>`;
-
-  document.getElementById('exp-grid').innerHTML=`
-    <button class="exp-tile" style="background:rgba(249,168,212,0.11);" onclick="state.showAllMap=true;go('map');setFilter('heist')"><div class="tile-icon" style="color:var(--pink)">${IC.heist}</div><strong>Atracos y Cajas</strong><small>Botín y códigos</small></button>
-    <button class="exp-tile" style="background:rgba(110,231,183,0.10);" onclick="state.showAllMap=true;go('map');setFilter('car')"><div class="tile-icon" style="color:var(--emerald)">${IC.car}</div><strong>Coches Únicos</strong><small>Eclipse y exclusivos</small></button>
-    <button class="exp-tile" style="background:rgba(253,186,116,0.11);" onclick="state.showAllMap=true;go('map');setFilter('food')"><div class="tile-icon" style="color:var(--orange)">${IC.food}</div><strong>Restaurantes</strong><small>Mejoras y botín</small></button>
-    <button class="exp-tile" style="background:rgba(196,181,253,0.11);" onclick="state.showAllMap=true;go('map');setFilter('workshop')"><div class="tile-icon" style="color:var(--purple)">${IC.wrench}</div><strong>Talleres</strong><small>Especialistas</small></button>
-    <button class="exp-tile" style="background:rgba(252,211,77,0.10);" onclick="state.showAllMap=true;go('map');setFilter('activity')"><div class="tile-icon" style="color:var(--amber)">${IC.play}</div><strong>Actividades</strong><small>Carreras y saltos</small></button>
-    <button class="exp-tile" style="background:rgba(125,211,252,0.10);" onclick="go('cheats')"><div class="tile-icon" style="color:var(--cyan)">${IC.pad}</div><strong>Trucos PS5 / Xbox</strong><small>L1+R1 / LB+RB</small></button>`;
+  document.getElementById('exp-grid').innerHTML=`<button class="exp-tile" style="background:rgba(249,168,212,.11);" onclick="state.showAllMap=true;go('map');setFilter('heist')"><div class="tile-icon" style="color:var(--pink)">${IC.heist}</div><strong>Atracos y Cajas</strong><small>Botín y códigos</small></button><button class="exp-tile" style="background:rgba(110,231,183,.10);" onclick="state.showAllMap=true;go('map');setFilter('car')"><div class="tile-icon" style="color:var(--emerald)">${IC.car}</div><strong>Coches Únicos</strong><small>Eclipse y exclusivos</small></button><button class="exp-tile" style="background:rgba(253,186,116,.11);" onclick="state.showAllMap=true;go('map');setFilter('food')"><div class="tile-icon" style="color:var(--orange)">${IC.food}</div><strong>Restaurantes</strong><small>Mejoras y botín</small></button><button class="exp-tile" style="background:rgba(196,181,253,.11);" onclick="state.showAllMap=true;go('map');setFilter('workshop')"><div class="tile-icon" style="color:var(--purple)">${IC.wrench}</div><strong>Talleres</strong><small>Especialistas</small></button><button class="exp-tile" style="background:rgba(252,211,77,.10);" onclick="state.showAllMap=true;go('map');setFilter('activity')"><div class="tile-icon" style="color:var(--amber)">${IC.play}</div><strong>Actividades</strong><small>Carreras y saltos</small></button><button class="exp-tile" style="background:rgba(125,211,252,.10);" onclick="go('cheats')"><div class="tile-icon" style="color:var(--cyan)">${IC.pad}</div><strong>Trucos PS5 / Xbox</strong><small>L1+R1 / LB+RB</small></button>`;
   document.querySelectorAll('#g-tabs .tab').forEach(t=>{t.classList.toggle('on',t.dataset.g===state.gTab);t.onclick=()=>{state.gTab=t.dataset.g;renderHome();};});
   document.getElementById('guides-feed').innerHTML=D.guides.filter(g=>state.gTab==='all'||g.cat===state.gTab).map(g=>`<div class="feed-card" onclick="openGuide('${g.id}')"><div class="feed-thumb" style="background:${g.cat==='noticias'?'var(--cyan)':g.cat==='dinero'?'var(--pink)':g.cat==='coches'?'var(--emerald)':'var(--orange)'}">${g.cat==='coches'?IC.car:g.cat==='armas'?IC.gun:g.cat==='dinero'?IC.heist:IC.m}</div><div style="flex:1"><small>${g.tag}</small><h3>${g.title}</h3></div><span style="color:var(--muted);font-size:18px;">›</span></div>`).join('');
 }
 
 function openGuide(id){const g=D.guides.find(x=>x.id===id);if(!g)return;openSheet(`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><span class="badge b-p">${g.tag}</span><button onclick="closeSheet()" style="background:none;border:none;color:#fff;font-size:18px;">✕</button></div><h2 style="font:700 20px var(--fd);margin-bottom:10px;">${g.title}</h2><p style="font-size:13.5px;color:#e2e8f0;line-height:1.55;margin-bottom:16px;">${g.desc}</p>${g.coords?`<button class="play-cta" style="width:100%" onclick="closeSheet();state.showAllMap=true;focusMap([${g.coords}],'${g.title.replace(/'/g,"")}','${g.desc.replace(/'/g,"")}','${g.id}','p')">${IC.gps} Ver en el Mapa</button>`:`<button class="gps-cta" style="width:100%" onclick="closeSheet()">Cerrar</button>`}`);}
 function openAllRecs(){openSheet(`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong>Recomendaciones Clave</strong><button onclick="closeSheet()" style="background:none;border:none;color:#fff;font-size:18px;">✕</button></div>${(D.recs||[]).filter(r=>!(state.spoiler&&r.ch>1)).map(r=>{const d=state.doneR.includes(r.id);return `<div class="chk-row"><div class="chk ${d?'on':''}" onclick="toggleAny('r','${r.id}');openAllRecs();">${d?'✓':''}</div><div style="flex:1;"><strong style="font-size:13.5px;${d?'text-decoration:line-through;opacity:.5':''}">${r.title}</strong><p style="font-size:12px;color:var(--muted);margin-top:3px;">${r.desc}</p>${r.coords?`<button class="badge b-c" style="border:none;margin-top:6px;cursor:pointer;" onclick="closeSheet();focusMap([${r.coords}],'${r.title.replace(/'/g,"")}','${r.desc.replace(/'/g,"")}','${r.id}','p')">Ver en mapa</button>`:''}</div></div>`;}).join('')}`);}
-
 document.querySelectorAll('#m-type-tabs .tab').forEach(t=>t.onclick=()=>{state.mType=t.dataset.mt;document.querySelectorAll('#m-type-tabs .tab').forEach(x=>x.classList.toggle('on',x.dataset.mt===state.mType));renderMissions();});
 document.querySelectorAll('#m-ch-tabs .tab').forEach(t=>t.onclick=()=>{state.mCh=+t.dataset.ch;document.querySelectorAll('#m-ch-tabs .tab').forEach(x=>x.classList.toggle('on',+x.dataset.ch===state.mCh));renderMissions();});
 function markUpTo(id){const i=D.missions.findIndex(m=>m.id===id);if(i<0)return;D.missions.slice(0,i+1).forEach(m=>{if((m.type==='main'||m.id===id)&&!state.doneM.includes(m.id))state.doneM.push(m.id);});state.pinnedM=null;save();renderAll();}
 
 function renderMissions(){
   const pendM=D.missions.filter(m=>!state.doneM.includes(m.id)),pendR=(D.recs||[]).filter(r=>!state.doneR.includes(r.id)),pendP=D.places.filter(p=>isUnl(p)&&['heist','activity','car'].includes(p.cat)&&!state.visitedP.includes(p.id));
-  document.getElementById('t-todo').textContent=`Pendientes (${pendM.length+pendR.length+pendP.length})`;
-  document.getElementById('m-prog-lbl').textContent=`${state.doneM.length} / ${D.missions.length}`;
+  document.getElementById('t-todo').textContent=`Pendientes (${pendM.length+pendR.length+pendP.length})`;document.getElementById('m-prog-lbl').textContent=`${state.doneM.length} / ${D.missions.length}`;
   document.getElementById('ch-bars').innerHTML=[1,2,3,4,5].map(c=>{const t=D.missions.filter(m=>m.ch===c),d=t.filter(m=>state.doneM.includes(m.id)).length;return `<div class="ch-b"><i style="width:${t.length?Math.round(d/t.length*100):0}%"></i></div>`;}).join('');
   const cur=curM(),am=document.getElementById('active-m-box');
   if(state.spoiler&&cur.spoiler){am.innerHTML=`<div class="active-m-box"><div class="am-body">${IC.lock} Oculta por modo sin destripes.</div></div>`;}
