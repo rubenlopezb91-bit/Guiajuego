@@ -1,19 +1,29 @@
 <!DOCTYPE html><html lang="es"><meta name="viewport" content="width=device-width,initial-scale=1">
-<body style="background:#120d19;color:#fff;font-family:sans-serif;text-align:center;padding:24px;">
-<h3>Tu Icono GTA VI</h3>
-<canvas id="c" width="512" height="512" style="width:220px;border-radius:48px;"></canvas><br><br>
-<button onclick="dl(512)" style="padding:12px 20px;border-radius:99px;border:0;background:#f9a8d4;font-weight:700;">1. Descargar icon-512.png</button><br><br>
-<button onclick="dl(192)" style="padding:12px 20px;border-radius:99px;border:0;background:#7dd3fc;font-weight:700;">2. Descargar icon-192.png</button>
+<body style="background:#120d19;color:#fff;font-family:sans-serif;text-align:center;padding:20px;">
+<h3>Crear Iconos GTA VI</h3>
+<p id="st" style="color:#f9a8d4;font-size:13px;">Cargando portada.JPG...</p>
+<label style="display:inline-block;padding:9px 15px;border-radius:99px;background:#2d223d;border:1px solid #555;margin:8px 0;font-size:13px;">Elegir foto del móvil <input type="file" accept="image/*" hidden onchange="loadF(this.files[0])"></label><br>
+<canvas id="c" width="512" height="512" style="display:none;"></canvas>
+<img id="res" style="width:200px;height:200px;border-radius:42px;border:1px solid #444;display:none;margin:10px auto;"/><br>
+<button onclick="dl(512)" style="padding:12px 20px;border-radius:99px;border:0;background:#f9a8d4;font-weight:700;margin:5px;">1. Descargar icon-512.png</button><br>
+<button onclick="dl(192)" style="padding:12px 20px;border-radius:99px;border:0;background:#7dd3fc;font-weight:700;margin:5px;">2. Descargar icon-192.png</button>
+<p style="color:#a99db9;font-size:12px;margin-top:10px;">En iPhone, si algún botón no descarga, también puedes mantener pulsada la imagen → Guardar en Fotos.</p>
 <script>
-const c=document.getElementById('c'),x=c.getContext('2d'),im=new Image();
-im.onload=()=>{
+const c=document.getElementById('c'),x=c.getContext('2d'),st=document.getElementById('st'),res=document.getElementById('res');
+function draw(im){
   const s=Math.min(im.width,im.height),sx=(im.width-s)/2,sy=Math.min(im.height-s,Math.round(im.height*0.06));
-  x.drawImage(im,sx,sy,s,s,0,0,512,512);
+  x.clearRect(0,0,512,512);x.drawImage(im,sx,sy,s,s,0,0,512,512);
   const g=x.createLinearGradient(0,0,512,512);g.addColorStop(0,'#c4b5fd');g.addColorStop(.5,'#f9a8d4');g.addColorStop(1,'#fdba74');
   x.strokeStyle=g;x.lineWidth=26;x.strokeRect(13,13,486,486);
   x.fillStyle='rgba(18,13,25,0.84)';x.beginPath();x.roundRect(332,352,146,126,26);x.fill();
   x.fillStyle=g;x.font='900 84px Arial Black,sans-serif';x.textAlign='center';x.fillText('VI',405,445);
-};
-im.src='portada.JPG';
-function dl(sz){const t=document.createElement('canvas');t.width=t.height=sz;t.getContext('2d').drawImage(c,0,0,sz,sz);const a=document.createElement('a');a.download=`icon-${sz}.png`;a.href=t.toDataURL('image/png');a.click();}
+  res.src=c.toDataURL('image/png');res.style.display='block';st.textContent='¡Icono listo!';
+}
+const im=new Image();im.onload=()=>draw(im);im.onerror=()=>{st.textContent='No cargó portada.JPG: toca "Elegir foto del móvil" arriba.';};im.src='portada.JPG';
+function loadF(f){if(!f)return;const r=new FileReader();r.onload=e=>{const i=new Image();i.onload=()=>draw(i);i.src=e.target.result;};r.readAsDataURL(f);}
+function dl(sz){
+  if(res.style.display==='none')return;
+  const t=document.createElement('canvas');t.width=t.height=sz;t.getContext('2d').drawImage(c,0,0,sz,sz);
+  t.toBlob(b=>{const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=`icon-${sz}.png`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);},'image/png');
+}
 </script></body></html>
