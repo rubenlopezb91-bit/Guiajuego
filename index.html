@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#120d19" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>PULSO VICE // Leonida V2</title>
@@ -154,6 +156,7 @@ function runSearch(q){q=q.trim().toLowerCase();if(!q){if(state.view==='map')rend
 async function loadLive(){try{const r=await fetch('novedades.json?t='+Date.now());if(r.ok){const n=await r.json();if(Array.isArray(n.eventos))n.eventos.forEach(ev=>{if(!D.guides.some(g=>g.id===ev.id))D.guides.unshift({id:ev.id,cat:'noticias',tag:ev.tipo||'EVENTO',title:ev.titulo,desc:ev.desc,coords:ev.coords||null});});if(Array.isArray(n.nuevosLugares))n.nuevosLugares.forEach(p=>{if(!D.places.some(x=>x.id===p.id))D.places.push(p);});renderAll();}}catch{}}
 function renderAll(){renderHome();renderMissions();renderNotes();renderCheats();renderMap();}
 renderAll();loadLive();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
